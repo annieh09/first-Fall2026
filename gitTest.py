@@ -1,1 +1,1 @@
-print("This is for Git Lesson")
+print("This is new message")
