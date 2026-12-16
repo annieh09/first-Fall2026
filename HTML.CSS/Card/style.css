@@ -1,0 +1,96 @@
+
+/* General settings */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f5f5f5;
+}
+
+/* Card container */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+/* Individual card */
+.card {
+    display: flex;
+    width: 400px;
+    max-width: 100%;
+    height: 220px;
+    background-color: white;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Left section */
+.left-info {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+/* Profile image */
+.left-info img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* User level and points */
+#user-level,
+#user-point {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Right section */
+.right-info {
+    width: 65%;
+    padding: 15px;
+    position: relative;
+}
+
+/* User name */
+.right-info h1 {
+    text-align: center;
+    font-size: 26px;
+    margin-top: 5px;
+}
+
+/* User description */
+#user-description {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* LinkedIn icon */
+.linkedin-link {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+.linkedin-link a {
+    color: blue;
+    font-size: 28px;
+}
