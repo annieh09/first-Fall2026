@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,6 +16,17 @@
 
 <body>
 
+    <!-- Sorting dropdown -->
+    <div class="dropdown">
+        <select id="sortBy" onchange="sortUsers()">
+            <option value="" selected disabled>Select to sort</option>
+            <option value="level">Level</option>
+            <option value="name">Name</option>
+            <option value="points">Points</option>
+        </select>
+    </div>
+
+    <!-- Card container -->
     <section class="container" id="card-container">
     </section>
 

@@ -15,7 +15,7 @@ class User{
 }
 
 const eliza = new User(
-    22, 
+    20, 
     "https://cdn-icons-png.flaticon.com/512/6997/6997662.png",
     13232,
     "Eliza", 
@@ -26,7 +26,7 @@ const eliza = new User(
 )
 
 const zakia = new User(
-    22, 
+    30, 
     "https://cdn-icons-png.flaticon.com/512/11498/11498793.png",
     13232,
     "Zakia", 
@@ -48,7 +48,7 @@ const annie = new User(
 )
 
 const shahnaz = new User(
-    22, 
+    25, 
     "https://cdn-icons-png.flaticon.com/512/6997/6997551.png",
     13232,
     "Shahnaz", 
@@ -73,16 +73,26 @@ function addUserCardToDom(user) {
 
     cardContainer.innerHTML += `
         <div class="card">
+
             <div class="left-info" style="background-color: ${user.color};">
+
                 <p id="user-level">Level ${user.level}</p>
+
                 <img src="${user.imageURL}" alt="${user.name} image">
-                <p id="user-point">${user.points} points</p>
+
+                <p id="user-point-${user.name}" class="user-point">${user.points} points</p>
+
+                <div class="flex-wrap">
+                    <button class="plus-minus-button" onclick="decrementPoints('${user.name}')">-</button>
+                    <button class="plus-minus-button" onclick="incrementPoints('${user.name}')">+</button>
+                </div>
+
             </div>
 
             <div class="right-info">
-                <header>
-                    <h1>${user.name}</h1>
-                </header>
+                    <header>
+                        <h1>${user.name}</h1>
+                    </header>
 
                 <p id="user-description">
                     ${user.description}
@@ -93,7 +103,9 @@ function addUserCardToDom(user) {
                         <i class="fa fa-linkedin-square"></i>
                     </a>
                 </div>
+
             </div>
+
         </div>
     `;
 }
@@ -112,3 +124,29 @@ function renderUsersToDOM(userList) {
 
 renderUsersToDOM(allUser);
 
+// Increment and decrement function
+function incrementPoints(name) {
+    const user = allUser.find((user) => user.name === name);
+    user.points += 1;
+
+    document.getElementById(`user-point-${user.name}`).textContent = `${user.points} points`;
+}
+
+function decrementPoints(name) {
+    const user = allUser.find((user) => user.name === name);
+    user.points -= 1;
+
+    document.getElementById(`user-point-${user.name}`).textContent = `${user.points} points`;
+}
+
+function sortUsers() {
+    const property = document.getElementById("sortBy").value;
+
+    allUser.sort((a, b) => {
+        if (a[property] > b[property]) return 1;
+        if (a[property] < b[property]) return -1;
+        return 0;
+    });
+
+    renderUsersToDOM(allUser);
+}
